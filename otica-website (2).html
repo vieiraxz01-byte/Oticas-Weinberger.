@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoLens X - Óculos Inteligentes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Products Section */
+        .products {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* About Section */
+        .about {
+            background: #f8f9fa;
+            padding: 80px 2rem;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 400px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+        }
+
+        /* Contact Section */
+        .contact {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 2rem;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: #667eea;
+        }
+
+        .contact-form {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 2rem;
+        }
+
+        .tech-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .step-icon {
+            background: #f8f9fa;
+            width: 120px;
+            height: 120px;
+            margin: 30px auto 1.5rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .step p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .tech-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .detail-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .detail-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-card p {
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        /* Pre-sale Section */
+        .pre-sale {
+            background: #f8f9fa;
+            padding: 80px 2rem;
+        }
+
+        .pre-sale-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: -1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .pricing-cards {
+            max-width: 1000px;
+            margin: 0 auto 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #667eea;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.08) translateY(-10px);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .price-badge {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .price-range {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .price-from, .price-to {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .price-divider {
+            display: block;
+            font-size: 0.9rem;
+            color: #999;
+            margin: 0.5rem 0;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .features-list li {
+            padding: 0.7rem 0;
+            color: #555;
+            border-bottom: 1px solid #eee;
+            line-height: 1.5;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .maintenance-info {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .maintenance-info h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .maintenance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .maintenance-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .maintenance-item strong {
+            display: block;
+            font-size: 1.1rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .maintenance-item p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .maintenance-note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem 1.5rem;
+            border-radius: 5px;
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .nav-links {
+                gap: 0.5rem;
+                font-size: 0.8rem;
+            }
+
+            nav {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">👓 Óticas Weinberger</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#como-funciona">Como Funciona</a></li>
+                <li><a href="#pre-venda">Pré-venda</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <h1>O Futuro da Visão Chegou</h1>
+        <p>Óculos Inteligentes com Lentes Eletrônicas Autoajustáveis</p>
+        <a href="#como-funciona" class="cta-button">Descubra a Tecnologia</a>
+    </section>
+
+    <!-- Como Funciona Section -->
+    <section class="how-it-works" id="como-funciona">
+        <h2 class="section-title">Como Funciona a Tecnologia</h2>
+        
+        <div class="tech-intro">
+            <p>O AutoLens X é um óculos revolucionário que utiliza sensores avançados e lentes eletrônicas para proporcionar a visão perfeita, adaptando-se automaticamente às suas necessidades visuais.</p>
+        </div>
+
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-icon">
+                    <svg width="80" height="80" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="35" fill="none" stroke="#667eea" stroke-width="3"/>
+                        <circle cx="50" cy="50" r="20" fill="#667eea" opacity="0.3"/>
+                        <circle cx="50" cy="50" r="8" fill="#667eea"/>
+                        <path d="M 50 15 L 50 25 M 50 75 L 50 85 M 15 50 L 25 50 M 75 50 L 85 50" stroke="#764ba2" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3>Análise Inteligente</h3>
+                <p>Sensores integrados escaneiam seus olhos e identificam automaticamente o grau e problemas de visão em tempo real</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-icon">
+                    <svg width="80" height="80" viewBox="0 0 100 100">
+                        <rect x="20" y="30" width="60" height="40" rx="5" fill="none" stroke="#667eea" stroke-width="3"/>
+                        <path d="M 30 50 Q 50 35 70 50" fill="none" stroke="#764ba2" stroke-width="2"/>
+                        <path d="M 30 50 Q 50 65 70 50" fill="none" stroke="#764ba2" stroke-width="2"/>
+                        <circle cx="35" cy="50" r="3" fill="#667eea"/>
+                        <circle cx="50" cy="42" r="3" fill="#667eea"/>
+                        <circle cx="65" cy="50" r="3" fill="#667eea"/>
+                    </svg>
+                </div>
+                <h3>Ajuste Automático</h3>
+                <p>As lentes eletrônicas se ajustam instantaneamente ao grau necessário, proporcionando visão perfeita e confortável</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-icon">
+                    <svg width="80" height="80" viewBox="0 0 100 100">
+                        <path d="M 50 20 L 50 45 M 50 55 L 50 80" stroke="#667eea" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="50" cy="50" r="8" fill="#764ba2"/>
+                        <path d="M 25 35 L 40 45 M 60 45 L 75 35 M 25 65 L 40 55 M 60 55 L 75 65" stroke="#667eea" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>Adaptação Contínua</h3>
+                <p>O sistema monitora constantemente sua visão e realiza microajustes para garantir clareza perfeita em qualquer situação</p>
+            </div>
+        </div>
+
+        <div class="tech-details">
+            <div class="detail-card">
+                <div class="detail-icon">🔬</div>
+                <h4>Sensor Biométrico</h4>
+                <p>Tecnologia de ponta que mapeia a estrutura ocular e identifica miopia, hipermetropia, astigmatismo e presbiopia</p>
+            </div>
+            <div class="detail-card">
+                <div class="detail-icon">⚡</div>
+                <h4>Lentes Eletrônicas</h4>
+                <p>Cristais líquidos de alta precisão que modificam o índice de refração em milissegundos</p>
+            </div>
+            <div class="detail-card">
+                <div class="detail-icon">🔄</div>
+                <h4>Atualizações Regulares</h4>
+                <p>Sistema recebe melhorias anuais com novos recursos e otimizações de desempenho</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-venda Section -->
+    <section class="pre-sale" id="pre-venda">
+        <h2 class="section-title">Pré-venda Exclusiva</h2>
+        <p class="pre-sale-subtitle">Garanta seu AutoLens X com condições especiais de lançamento</p>
+        
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <div class="price-badge">👨‍💼</div>
+                <h3>Modelo Adulto</h3>
+                <div class="price-range">
+                    <span class="price-from">R$ 3.680,60</span>
+                    <span class="price-divider">até</span>
+                    <span class="price-to">R$ 4.290,80</span>
+                </div>
+                <ul class="features-list">
+                    <li>✓ Sensor de alta precisão</li>
+                    <li>✓ Lentes eletrônicas adaptativas</li>
+                    <li>✓ Armação premium em diversos estilos</li>
+                    <li>✓ Primeiro ano de manutenção grátis</li>
+                    <li>✓ Atualizações de sistema incluídas</li>
+                </ul>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="featured-badge">🌟 MAIS PROCURADO</div>
+                <div class="price-badge">👶</div>
+                <h3>Modelo Infantil</h3>
+                <div class="price-range">
+                    <span class="price-from">R$ 2.500,90</span>
+                    <span class="price-divider">até</span>
+                    <span class="price-to">R$ 3.890,45</span>
+                </div>
+                <ul class="features-list">
+                    <li>✓ Design confortável e resistente</li>
+                    <li>✓ Proteção adicional anti-quebra</li>
+                    <li>✓ Sensor adaptado para crianças</li>
+                    <li>✓ Primeiro ano de manutenção grátis</li>
+                    <li>✓ Cores e estampas divertidas</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="maintenance-info">
+            <h3>📋 Informações de Manutenção</h3>
+            <div class="maintenance-grid">
+                <div class="maintenance-item">
+                    <strong>Vistoria Semestral</strong>
+                    <p>Recomendada a cada 6 meses para garantir o funcionamento perfeito do sistema</p>
+                </div>
+                <div class="maintenance-item">
+                    <strong>Atualizações Anuais</strong>
+                    <p>Sistema recebe updates a cada ano com novos recursos e melhorias</p>
+                </div>
+                <div class="maintenance-item">
+                    <strong>1º Ano Grátis</strong>
+                    <p>Primeira vistoria e atualização totalmente gratuitas</p>
+                </div>
+                <div class="maintenance-item">
+                    <strong>Após o 1º Ano</strong>
+                    <p>Vistoria e atualização por apenas R$ 100,00 em nossas lojas</p>
+                </div>
+            </div>
+            <p class="maintenance-note">💡 <strong>Importante:</strong> As atualizações só podem ser instaladas presencialmente em nossas lojas autorizadas durante a vistoria ou em qualquer época do ano mediante agendamento.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="sobre">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Sobre a AutoLens X</h2>
+                <p>Somos pioneiros em tecnologia óptica, trazendo ao Brasil a mais avançada solução em óculos inteligentes com lentes eletrônicas autoajustáveis.</p>
+                <p>Nossa missão é revolucionar a forma como as pessoas enxergam o mundo, eliminando a necessidade de múltiplos óculos e proporcionando visão perfeita que se adapta às mudanças naturais da sua visão ao longo do tempo.</p>
+                <p>O AutoLens X foi desenvolvido em parceria com centros de pesquisa internacionais, e combina inteligência artificial, sensores biométricos e nanotecnologia para criar uma experiência visual sem precedentes.</p>
+            </div>
+            <div class="about-image">
+                🚀
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contato">
+        <h2 class="section-title">Entre em Contato</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Fale Conosco</h3>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <span>Óticas Weinberger<br>São Paulo - SP</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span>+55 11 98368-3953 (Ulisses)</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <span>oticasweinberger@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🕐</span>
+                    <span>Seg à Sex: 9h às 18h<br>Sábado: 9h às 13h</span>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nome</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 AutoLens X. Todos os direitos reservados.</p>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Obrigado pelo contato! Retornaremos em breve.');
+            event.target.reset();
+        }
+
+        // Scroll animation for product cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        });
+
+        // Animar elementos das novas seções
+        document.querySelectorAll('.step, .detail-card, .pricing-card').forEach(element => {
+            ele
